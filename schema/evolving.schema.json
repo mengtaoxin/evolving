@@ -75,7 +75,7 @@
           "type": "array",
           "minItems": 1,
           "items": { "$ref": "#/$defs/stageCommand" },
-          "description": "When present, this is a machine stage. Omit for agent-only stages (edit checkpoint, docs, orient)."
+          "description": "When present, this is a machine stage. Omit for agent-only stages (orient, edit)."
         }
       }
     }

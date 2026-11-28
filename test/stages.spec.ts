@@ -32,7 +32,6 @@ describe("printStages", () => {
       "edit",
       "prepare",
       "verify",
-      "docs",
     ]);
     expect(view.first).toEqual({ id: "orient", runnable: false });
     const blob = JSON.stringify(view);
@@ -53,7 +52,6 @@ describe("printStages", () => {
       { id: "edit", runnable: false },
       { id: "prepare", runnable: true },
       { id: "verify", runnable: true },
-      { id: "docs", runnable: false },
     ]);
     expect(view.first).toEqual({ id: "orient", runnable: false });
     expect(view.progressive).toMatch(/no panorama/i);

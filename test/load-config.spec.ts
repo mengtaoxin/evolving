@@ -24,7 +24,6 @@ describe("parseConfig", () => {
       "edit",
       "prepare",
       "verify",
-      "docs",
     ]);
     expect(isAgentStage(findStage(config, "orient")!)).toBe(true);
     expect(isAgentStage(findStage(config, "edit")!)).toBe(true);

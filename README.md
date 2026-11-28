@@ -102,8 +102,6 @@ stages:
         run_in_file_change: ["package.json", "package-lock.json"]
       - name: test:e2e
         command: ["npm", "run", "test:e2e"]
-  - id: docs
-    summary: Update owning docs if a contract changed
 ```
 
 - Stages **with** `commands` are machine-runnable (`evolving run <id>`). Stages **without** are agent-only.

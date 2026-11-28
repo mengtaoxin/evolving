@@ -63,9 +63,8 @@ describe("explain", () => {
       "edit",
       "prepare",
       "verify",
-      "docs",
     ]);
-    expect(report.project?.agent_stage_ids).toEqual(["orient", "edit", "docs"]);
+    expect(report.project?.agent_stage_ids).toEqual(["orient", "edit"]);
     expect(report.project?.machine_stage_ids).toEqual(["prepare", "verify"]);
     expect(report.project?.first_stage_id).toBe("orient");
     expect(report.project?.first_machine_stage_id).toBe("prepare");
@@ -154,7 +153,6 @@ describe("explain", () => {
       { id: "edit", runnable: false },
       { id: "prepare", runnable: true },
       { id: "verify", runnable: true },
-      { id: "docs", runnable: false },
     ]);
     expect(detail.first).toEqual({ id: "orient", runnable: false });
     expect(detail.no_panorama).toBe(true);
@@ -170,7 +168,7 @@ describe("explain", () => {
       agent_stage_ids: string[];
       tags_vocabulary: string[];
     };
-    expect(detail.agent_stage_ids).toEqual(["orient", "edit", "docs"]);
+    expect(detail.agent_stage_ids).toEqual(["orient", "edit"]);
     expect(detail.tags_vocabulary).toEqual(["needs-agent"]);
     const blob = JSON.stringify(report);
     expect(blob).not.toContain("Locate entry files");
@@ -220,7 +218,6 @@ describe("explain", () => {
     expect(report.next).not.toEqual(["explain"]);
     const blob = JSON.stringify(report);
     expect(blob).not.toContain("Change code following TDD");
-    expect(blob).not.toContain("Update owning docs");
     expect(blob).not.toContain("npm run format");
     expect(blob).not.toContain("stage_ids");
   });
