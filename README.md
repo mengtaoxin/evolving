@@ -1,4 +1,4 @@
-# @mengtaoxin/evolving
+# @smtsh/evolving
 
 Project-agnostic **ordered stages** checklist and machine-stage runner.
 
@@ -9,7 +9,7 @@ Designed for **agents first**: progressive `explain` is the **sole protocol sour
 ## Install
 
 ```bash
-npm install -D @mengtaoxin/evolving
+npm install -D @smtsh/evolving
 ```
 
 ## Downstream agent entry

@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 24
           registry-url: https://npm.pkg.github.com
-          scope: "@mengtaoxin"
+          scope: "@smtsh"
 
       - name: Install dependencies
         run: npm ci
@@ -35,7 +35,7 @@ jobs:
             echo "Tag v$tag does not match package.json version $version"
             exit 1
           fi
-          if npm view "@mengtaoxin/evolving@$version" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+          if npm view "@smtsh/evolving@$version" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
             echo "$version is already on GitHub Packages"
             exit 0
           fi
