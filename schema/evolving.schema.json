@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/mengtaoxin/evolving/schema/evolving.schema.json",
+  "$id": "https://github.com/smtsh/evolving/schema/evolving.schema.json",
   "title": "Evolving config",
   "type": "object",
   "additionalProperties": false,
