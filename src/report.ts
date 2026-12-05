@@ -54,13 +54,13 @@ export function sanitizeLogName(name: string): string {
   return name.replace(/[^\w-]+/g, "-");
 }
 
-/** Candidate path under OS tmp; includes a random suffix to avoid collisions. */
+/** Candidate path under .local/evolving/logs; includes a random suffix to avoid collisions. */
 export function stepLogPath(cwd: string, name: string, stamp: string, unique?: string): string {
   const token = unique ?? randomBytes(LOG_UNIQUE_BYTES).toString("hex");
   return join(logsDir(cwd), `evolving-${stamp}-${sanitizeLogName(name)}-${token}.log`);
 }
 
-/** Write step output under OS tmp; truncate with a marker when over cap. */
+/** Write step output under .local/evolving/logs; truncate with a marker when over cap. */
 export function writeStepLog(cwd: string, name: string, stamp: string, output: string): string {
   const dir = logsDir(cwd);
   mkdirSync(dir, { recursive: true });

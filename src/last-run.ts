@@ -1,22 +1,18 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { RunReport } from "./types.ts";
 
 export function lastRunDir(cwd: string): string {
-  return join(cwd, ".evolving");
+  return join(cwd, ".local", "evolving");
 }
 
 export function lastRunPath(cwd: string): string {
   return join(lastRunDir(cwd), "last-run.json");
 }
 
-/**
- * OS tmp directory for full per-step stdout/stderr logs (session scratch;
- * OS may clean later). `cwd` kept for API compatibility; unused.
- */
-export function logsDir(_cwd?: string): string {
-  return join(tmpdir(), "evolving");
+/** Project-local directory for full per-step stdout/stderr logs. */
+export function logsDir(cwd: string): string {
+  return join(lastRunDir(cwd), "logs");
 }
 
 /** Persist the latest run report for agent resume. */

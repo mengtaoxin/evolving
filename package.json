@@ -1,6 +1,6 @@
 {
   "name": "@smtsh/evolving",
-  "version": "0.16.2",
+  "version": "0.17.0",
   "description": "CLI-guided ordered stages checklist and machine-stage runner for a project's development flow",
   "license": "MIT",
   "type": "module",

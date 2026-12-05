@@ -62,7 +62,7 @@ describe("json RunReport", () => {
     expect(saved.last_run_path).toBe(lastRunPath(dir));
   });
 
-  it("includes OS tmp log path on failed steps and resumes to edit", async () => {
+  it("includes .local/evolving/logs path on failed steps and resumes to edit", async () => {
     const dir = mkdtempSync(join(tmpdir(), "evolving-json-fail-"));
     writeConfig(
       dir,

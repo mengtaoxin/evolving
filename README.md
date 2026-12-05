@@ -4,7 +4,7 @@ Project-agnostic **ordered stages** checklist and machine-stage runner.
 
 Declare ordered stages in a `version: 1` config at the repo root. The CLI loads it and `spawn`s the commands you declare on machine stages. Formatters, linters, and test runners stay in the consumer repo.
 
-Designed for **agents first**: progressive `explain` is the **sole protocol source** (downstream AGENTS.md should only point at it), quiet JSON stdout by default, a fixed `contract`, `.evolving/last-run.json` for resume, and OS-tmp step logs for full output.
+Designed for **agents first**: progressive `explain` is the **sole protocol source** (downstream AGENTS.md should only point at it), quiet JSON stdout by default, a fixed `contract`, `.local/evolving/last-run.json` for resume, and `.local/evolving/logs/` step logs for full output.
 
 ## Install
 
@@ -31,7 +31,7 @@ Copy [templates/AGENTS.evolving.md](templates/AGENTS.evolving.md) if useful.
 | `evolving run <stage-id> [command-id\|all...]` | Run one stage’s commands (git path select + `command://`) |
 | `evolving run --tags tag1,tag2` | Run machine stages with any listed tag (document order) |
 | `evolving run --ids id1,id2` | Run listed stage ids in order (skips agent stages) |
-| `evolving status` | Read `.evolving/last-run.json` and suggest `next` |
+| `evolving status` | Read `.local/evolving/last-run.json` and suggest `next` |
 
 Flags: `--config <path>`, `status --full` (embed full last-run). stdout is always one JSON object.
 
@@ -111,8 +111,8 @@ stages:
 - JSON Schema: [schema/evolving.schema.json](schema/evolving.schema.json).
 
 - `onMissing: warn` — if the executable is not on PATH (`spawn` ENOENT), print a warn and continue; real non-zero exits from an installed tool still fail.
-- `.evolving/last-run.json` — written after run; safe to gitignore in consumer repos.
-- OS tmp (`…/evolving/evolving-<stamp>-<name>-<random>.log`) — full per-step stdout/stderr; every `step.log` points here while the file exists. If OS cleaned it, `evolving status` sets `logs_missing` and agents should re-run.
+- `.local/evolving/last-run.json` — written after run; safe to gitignore in consumer repos.
+- `.local/evolving/logs/evolving-<stamp>-<name>-<random>.log` — full per-step stdout/stderr; every `step.log` points here while the file exists. If a log is missing, `evolving status` sets `logs_missing` and agents should re-run.
 
 ## Design notes
 

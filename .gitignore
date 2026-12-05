@@ -18,6 +18,7 @@ pnpm-debug.log*
 *.tmp
 *.temp
 .cache/
+.local/
 
 # --- Secrets and environment ---
 .env

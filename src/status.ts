@@ -12,7 +12,7 @@ import type {
 } from "./types.ts";
 
 const LOGS_MISSING_NOTE =
-  "step.log under OS tmp is gone; re-run the failed stage to regenerate — do not Read a missing path";
+  "step.log under .local/evolving/logs is gone; re-run the failed stage to regenerate — do not Read a missing path";
 
 export function buildStatus(
   cwd: string,

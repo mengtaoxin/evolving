@@ -89,7 +89,7 @@ export interface RunReport {
   failure: readonly FailureSummary[];
   /** Stage that was run; omitted on successful multi-stage `--tags`/`--ids` runs. */
   stage_id?: string;
-  /** Absolute path to .evolving/last-run.json after persist. */
+  /** Absolute path to .local/evolving/last-run.json after persist. */
   last_run_path?: string;
   step_count: number;
   passed_count: number;
@@ -144,8 +144,8 @@ export interface StatusReport {
   failure?: readonly FailureSummary[];
   last_run_path?: string;
   /**
-   * True when last-run references step.log paths that no longer exist
-   * (OS tmp cleaned). Agents must re-run — do not Read dead paths.
+   * True when last-run references step.log paths that no longer exist.
+   * Agents must re-run — do not Read dead paths.
    */
   logs_missing?: boolean;
   /** Present when logs_missing; tells agents to re-run. */

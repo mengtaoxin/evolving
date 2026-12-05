@@ -26,7 +26,7 @@ export const AGENT_IO_DO = [
   "Read the full stdout JSON object from evolving (no pipes)",
   "On failure, use failure[] / output_preview to locate the error; Read step.log for the full text when present",
   "If the agent view truncated stdout: evolving status (or status --full), then Read step.log when present — do not re-run only to re-read",
-  "If status reports logs_missing (OS tmp cleaned): re-run the failed stage — do not Read a missing path",
+  "If status reports logs_missing: re-run the failed stage — do not Read a missing path",
   "Start with evolving explain (map + next action); work top-down through stages — no CLI dumps full stages detail",
   "next is an executable action, never a bare stage id. Agent step: evolving explain <stage-id> returns that step's summary, refs, skip_when and tags only",
   "Machine detail: evolving explain run if unknown; if already known, evolving run directly. Agent body: evolving explain <stage-id> for the current step only",
@@ -69,10 +69,10 @@ point agents at explain — do not duplicate these rules in the consumer repo.
 5. Tags are free text. Downstream chooses which tags mean what; evolving does not define a
    finish/wrap-up command. Filter with evolving run --tags when useful.
 6. On failure, evolving status suggests the nearest prior agent stage (evolving explain that step), then evolving run the failed stage.
-7. Full step output is written under OS tmp (path on each step.log); .evolving/last-run.json
-   stays in the project. If your view truncated the JSON, run evolving status --full and
-   Read the log when present — do not re-run only to re-read. If status reports logs_missing
-   (tmp cleaned), re-run the failed stage — do not Read a missing path.
+7. Full step output is written under .local/evolving/logs/ (path on each step.log);
+   .local/evolving/last-run.json stays in the project. If your view truncated the JSON, run
+   evolving status --full and Read the log when present — do not re-run only to re-read. If
+   status reports logs_missing, re-run the failed stage — do not Read a missing path.
 8. skip_when is agent-evaluated. Recommended tokens: ${SKIP_WHEN_VOCABULARY.join(", ")}.
 9. tags are optional labels on any stage. Recommended: ${TAGS_VOCABULARY.join(", ")}
    (semantic). Other tags are consumer-defined and usable with run --tags.

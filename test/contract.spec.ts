@@ -28,8 +28,8 @@ describe("agent contract", () => {
     expect(text).toContain("machine stage");
     expect(text).toContain("do_not:");
     expect(text).toMatch(/Never head\/tail\/tee/i);
-    expect(text).toMatch(/OS tmp/i);
-    expect(text).toContain(".evolving/last-run.json");
+    expect(text).toContain(".local/evolving/logs/");
+    expect(text).toContain(".local/evolving/last-run.json");
     expect(text).toMatch(/logs_missing/i);
     expect(text).toMatch(/do not re-run only to re-read/i);
     expect(text).toMatch(/do not duplicate/i);
